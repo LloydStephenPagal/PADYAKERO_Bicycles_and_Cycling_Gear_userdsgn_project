@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PADYAKERO - Bicycles & Cycling Gear</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Space Grotesk (Display), Inter (UI/Body), JetBrains Mono (Specs/Prices) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            carbon: {
+              950: '#07090D',
+              900: '#0B0E14',
+              800: '#121721',
+              700: '#1A212E',
+              600: '#252F40',
+            },
+            volt: {
+              400: '#D4FF33',
+              500: '#C8FF00',
+              600: '#A6D400',
+            },
+            cyan: {
+              400: '#38E8FF',
+              500: '#00D2FF',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar for Sleek Technical Aesthetic */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0E14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #252F40;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C8FF00;
+    }
+
+    /* Subtle Technical Grid Backdrop */
+    .tech-grid {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-carbon-950 text-slate-100 font-sans antialiased selection:bg-volt-500 selection:text-carbon-950 min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-carbon-900/95 backdrop-blur-lg border-b border-carbon-600/70">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 h-16 md:h-[68px] flex items-center justify-between gap-2 sm:gap-4">
+
+      <!-- Custom SVG Brand Logo: PADYAKERO -->
+      <button onclick="navigate('home')" class="flex items-center gap-2 sm:gap-2.5 group focus:outline-none text-left shrink-0 min-w-0">
+        <div class="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0">
+          <!-- Technical Geometric Wheel / Sprocket SVG -->
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 sm:w-9 sm:h-9 transform group-hover:rotate-45 transition-transform duration-500">
+            <circle cx="22" cy="22" r="19" stroke="#252F40" stroke-width="2.5"/>
+            <path d="M22 3C32.4934 3 41 11.5066 41 22" stroke="#C8FF00" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M22 41C11.5066 41 3 32.4934 3 22" stroke="#00D2FF" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Aero Spokes -->
+            <line x1="22" y1="6" x2="22" y2="38" stroke="#94A3B8" stroke-width="1.2" stroke-opacity="0.6"/>
+            <line x1="6" y1="22" x2="38" y2="22" stroke="#94A3B8" stroke-width="1.2" stroke-opacity="0.6"/>
+            <line x1="10.7" y1="10.7" x2="33.3" y2="33.3" stroke="#94A3B8" stroke-width="1.2" stroke-opacity="0.6"/>
+            <line x1="33.3" y1="10.7" x2="10.7" y2="33.3" stroke="#94A3B8" stroke-width="1.2" stroke-opacity="0.6"/>
+            <!-- Center Hub -->
+            <circle cx="22" cy="22" r="6" fill="#0B0E14" stroke="#C8FF00" stroke-width="2"/>
+            <circle cx="22" cy="22" r="2" fill="#C8FF00"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-bold text-base sm:text-xl tracking-wider text-white truncate">PADYAK<span class="text-volt-500">ERO</span></span>
+          </div>
+          <p class="text-[9px] sm:text-[10px] font-mono tracking-wider sm:tracking-widest text-slate-400 uppercase -mt-0.5 truncate">Bicycles and Cycling Gear</p>
+        </div>
+      </button>
+
+      <!-- Desktop & Tablet Navigation Links -->
+      <nav class="hidden md:flex items-center gap-4 lg:gap-7 text-xs lg:text-sm font-medium">
+        <button onclick="navigate('home')" class="header-nav text-slate-300 hover:text-volt-500 transition py-1.5 whitespace-nowrap" data-nav="home">Home</button>
+        <button onclick="navigate('catalog', { category: 'All' })" class="header-nav text-slate-300 hover:text-volt-500 transition py-1.5 whitespace-nowrap" data-nav="catalog">Catalog</button>
+        <button onclick="navigate('catalog', { category: 'Bikes' })" class="header-nav text-slate-300 hover:text-volt-500 transition py-1.5 whitespace-nowrap" data-nav="Bikes">Bicycles</button>
+        <button onclick="navigate('catalog', { category: 'Helmets & Gear' })" class="header-nav text-slate-300 hover:text-volt-500 transition py-1.5 whitespace-nowrap" data-nav="Helmets & Gear">Aero Gear</button>
+        <button onclick="navigate('catalog', { category: 'Components' })" class="header-nav text-slate-300 hover:text-volt-500 transition py-1.5 whitespace-nowrap" data-nav="Components">Components</button>
+      </nav>
+
+      <!-- Header Action Controls -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <!-- User Profile / Login Button -->
+        <button onclick="handleAccountButtonClick()" class="flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-carbon-600/70 text-slate-200 hover:border-volt-500/50 transition min-h-[38px]">
+          <i data-lucide="user" class="w-4 h-4 text-volt-500 shrink-0"></i>
+          <span id="header-user-label" class="hidden sm:inline font-mono text-xs whitespace-nowrap">SIGN IN</span>
+        </button>
+
+        <!-- Shopping Bag Button -->
+        <button onclick="navigate('cart')" class="relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-lg bg-volt-500 hover:bg-volt-400 text-carbon-950 font-semibold text-xs font-mono transition shadow-md shadow-volt-500/10 min-h-[38px]">
+          <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0"></i>
+          <span class="hidden sm:inline">BAG</span>
+          <span id="cart-badge" class="px-1.5 py-0.5 rounded bg-carbon-950 text-volt-500 text-[11px] font-bold">0</span>
+        </button>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button id="mobile-menu-btn" onclick="toggleMobileDrawer()" class="md:hidden p-2 rounded-lg bg-carbon-800 border border-carbon-600 text-slate-200 min-w-[38px] min-h-[38px] flex items-center justify-center" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden bg-carbon-800 border-b border-carbon-600 px-4 py-3 space-y-1.5">
+      <button onclick="navigate('home'); toggleMobileDrawer()" class="block w-full text-left px-3 py-3 rounded-lg hover:bg-carbon-700 text-sm font-medium text-slate-200">01 // Home</button>
+      <button onclick="navigate('catalog', { category: 'All' }); toggleMobileDrawer()" class="block w-full text-left px-3 py-3 rounded-lg hover:bg-carbon-700 text-sm font-medium text-slate-200">02 // Full Catalog</button>
+      <button onclick="navigate('catalog', { category: 'Bikes' }); toggleMobileDrawer()" class="block w-full text-left px-3 py-3 rounded-lg hover:bg-carbon-700 text-sm font-medium text-slate-200">03 // Carbon & Gravel Bikes</button>
+      <button onclick="navigate('catalog', { category: 'Helmets & Gear' }); toggleMobileDrawer()" class="block w-full text-left px-3 py-3 rounded-lg hover:bg-carbon-700 text-sm font-medium text-slate-200">04 // Helmets & Apparel</button>
+      <button onclick="navigate('catalog', { category: 'Components' }); toggleMobileDrawer()" class="block w-full text-left px-3 py-3 rounded-lg hover:bg-carbon-700 text-sm font-medium text-slate-200">05 // Drivetrain & Telemetry</button>
+      <div id="mobile-auth-actions" class="pt-2.5 border-t border-carbon-600 flex flex-col xs:flex-row sm:flex-row gap-2">
+        <button onclick="handleAccountButtonClick(); toggleMobileDrawer()" class="flex-1 py-3 px-3 rounded-lg bg-carbon-700 text-xs font-mono text-center text-volt-500 font-semibold">LOGIN / REGISTER</button>
+        <button onclick="navigate('profile'); toggleMobileDrawer()" class="flex-1 py-3 px-3 rounded-lg bg-carbon-700 text-xs font-mono text-center text-slate-200 font-semibold">RIDER PROFILE</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PAGE VIEWPORT -->
+  <main id="page-content" class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 py-6 sm:py-8 md:py-10 tech-grid">
+    <!-- Dynamic pages render here -->
+  </main>
+
+  <!-- TECHNICAL FOOTER -->
+  <footer class="bg-carbon-950 border-t border-carbon-700/80">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 py-8 sm:py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 sm:gap-8">
+        <!-- Brand Col -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-volt-500"></span>
+            <span class="font-display font-bold text-lg tracking-wider text-white">PADYAK<span class="text-volt-500">ERO</span></span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Precision-engineered bicycles, wind-tunnel tested aero gear, and telemetry components built for road climbs, gravel trails, and daily pelotons.
+          </p>
+          <div class="font-mono text-[11px] text-cyan-400">
+            HQ: NUVALI BOULEVARD, SANTA ROSA // PH
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div>
+          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-200 mb-3">EQUIPMENT</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><button onclick="navigate('catalog', {category: 'Bikes'})" class="hover:text-volt-500 transition">Aero Road & Gravel Bicycles</button></li>
+            <li><button onclick="navigate('catalog', {category: 'Helmets & Gear'})" class="hover:text-volt-500 transition">MIPS Carbon Helmets & Kit</button></li>
+            <li><button onclick="navigate('catalog', {category: 'Components'})" class="hover:text-volt-500 transition">Carbon Wheelsets & GPS</button></li>
+            <li><button onclick="navigate('catalog', {category: 'All'})" class="hover:text-volt-500 transition">Browse Full Catalog</button></li>
+          </ul>
+        </div>
+
+        <!-- Rider Account -->
+        <div>
+          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-200 mb-3">RIDER PORTAL</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><button onclick="navigate('auth')" class="hover:text-volt-500 transition">Rider Login & Registration</button></li>
+            <li><button onclick="navigate('profile')" class="hover:text-volt-500 transition">Telemetry & Order History</button></li>
+            <li><button onclick="navigate('cart')" class="hover:text-volt-500 transition">Shopping Cart</button></li>
+            <li><button onclick="navigate('checkout')" class="hover:text-volt-500 transition">Checkout & Dispatch</button></li>
+          </ul>
+        </div>
+
+        <!-- Telemetry Newsletter -->
+        <div>
+          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-200 mb-3">DROP ALERTS</h4>
+          <p class="text-xs text-slate-400 mb-3">Get notified on limited carbon frameset allocations and weekend peloton rides.</p>
+          <form onsubmit="event.preventDefault(); showToast('Subscribed to Padyakero Telemetry Drops!', 'success'); this.reset();" class="flex gap-2">
+            <input type="email" required placeholder="rider@padyakero.ph" class="flex-1 min-w-0 bg-carbon-800 border border-carbon-600 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-volt-500">
+            <button type="submit" class="px-3.5 py-2 rounded-lg bg-volt-500 hover:bg-volt-400 text-carbon-950 font-mono font-bold text-xs transition">JOIN</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-carbon-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-slate-500">
+        <span>© 2026 PADYAKERO CYCLING SYSTEMS. ALL RIGHTS RESERVED.</span>
+        <div class="flex items-center gap-4">
+          <span>SYS.STATUS: <span class="text-volt-500">ONLINE</span></span>
+          <span>CURRENCY: PHP (₱)</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- APPLICATION STATE & ROUTER SCRIPT -->
+  <script>
+    // ==========================================
+    // 1. PRODUCT CATALOG DATA
+    // ==========================================
+    const PRODUCTS = [
+      {
+        id: 'PDK-BK-001',
+        name: 'Veloce SL-R Carbon',
+        category: 'Bikes',
+        subCategory: 'Aero Road',
+        price: 168500,
+        rating: 4.9,
+        reviews: 42,
+        badge: 'FLAGSHIP AERO',
+        weight: '7.15 kg',
+        material: 'Toray T1100G Carbon',
+        drivetrain: 'Shimano Ultegra Di2 12s',
+        image: 'https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=1000&q=85',
+        sizes: ['49cm (XS)', '52cm (S)', '54cm (M)', '56cm (L)'],
+        colors: ['Stealth Carbon', 'Volt Lime'],
+        description: 'Engineered in the wind tunnel for pure tarmac velocity. The Veloce SL-R combines truncated airfoil tube profiles with an integrated carbon cockpit and electronic 12-speed shifting for effortless climbs and razor-sharp sprints.',
+        specs: {
+          'Frame Material': 'High-Modulus Toray T1100G Carbon',
+          'Groupset': 'Shimano Ultegra R8170 Di2 2x12',
+          'Wheelset': 'Padyakero Aero50 Deep Carbon Tubeless',
+          'Tire Clearance': 'Up to 32mm',
+          'Total Weight': '7.15 kg (Size 54cm)'
+        }
+      },
+      {
+        id: 'PDK-BK-002',
+        name: 'Sierra Madre GRX Gravel Pro',
+        category: 'Bikes',
+        subCategory: 'Gravel / Adventure',
+        price: 114900,
+        rating: 4.8,
+        reviews: 31,
+        badge: 'ALL-TERRAIN',
+        weight: '8.40 kg',
+        material: 'UD Carbon Gravel Layup',
+        drivetrain: 'Shimano GRX820 1x12',
+        image: 'https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=1000&q=85',
+        sizes: ['50cm (S)', '53cm (M)', '56cm (L)'],
+        colors: ['Matte Obsidian', 'Cyber Slate'],
+        description: 'Built for high-speed lahar tracks, rough provincial fire roads, and endurance bikepacking. Features compliant seatstays, 45mm tire clearance, and hydraulic disc braking.',
+        specs: {
+          'Frame Material': 'Endurance UD Carbon w/ Internal Storage',
+          'Groupset': 'Shimano GRX RX820 1x12 Mechanical',
+          'Wheelset': 'DT Swiss G1800 Spline 700c',
+          'Tire Clearance': 'Up to 45mm (700c) / 50mm (650b)',
+          'Total Weight': '8.40 kg (Size 53cm)'
+        }
+      },
+      {
+        id: 'PDK-BK-003',
+        name: '2027 Specialized Epic 9 Pro Mountain Bike',
+        category: 'Bikes',
+        subCategory: 'Cross-Country MTB',
+        price: 142000,
+        rating: 4.9,
+        reviews: 19,
+        badge: 'TRAIL WEAPON',
+        weight: '10.6 kg',
+        material: 'Carbon Front / Alloy Rear',
+        drivetrain: 'SRAM GX Eagle AXS',
+        image: 'https://asiacycles.com/image/cache/catalog/2027/2027-Specialized-Epic-9-Pro-Mountain-Bike-550x550w.jpg',
+        sizes: ['S (29")', 'M (29")', 'L (29")'],
+        colors: ['Raw Carbon / Volt'],
+        description: 'Aggressive cross-country geometry paired with 110mm remote-lockout suspension. Dominate technical singletrack climbs and steep rocky descents with wireless AXS precision.',
+        specs: {
+          'Suspension': 'RockShox SID SL Select+ 110mm',
+          'Groupset': 'SRAM GX Eagle AXS Wireless 12s',
+          'Brakes': 'SRAM Level TLM Hydraulic 180/160mm',
+          'Wheels': '29-inch Carbon Boost Wheelset',
+          'Total Weight': '10.60 kg (Size M)'
+        }
+      },
+      {
+        id: 'PDK-GR-004',
+        name: 'Met Trenta 3K Carbon Helmet',
+        category: 'Helmets & Gear',
+        subCategory: 'Head Protection',
+        price: 9850,
+        rating: 4.9,
+        reviews: 64,
+        badge: 'WIND-TUNNEL TESTED',
+        weight: '225 g',
+        material: 'Polycarbonate + Carbon Cage',
+        drivetrain: 'MIPS Air Node',
+        image: 'https://kreta.ciclimattio.com/admin/components/specifiche/Ciclimattio/images/Generale/20250923-met-b2b-slider-trenta-3k-carbon-mips-ii-m162gn1-side.webp',
+        sizes: ['S (51-55cm)', 'M (55-59cm)', 'L (59-63cm)'],
+        colors: ['Stealth Black', 'Volt Accent', 'Titanium White'],
+        description: 'Ultra-ventilated aerodynamic road helmet with integrated MIPS Air rotational impact protection and Fidlock magnetic buckle for rapid transitions.',
+        specs: {
+          'Safety System': 'MIPS Air Node Low-Friction Layer',
+          'Ventilation': '14 Internal Venturi Airflow Channels',
+          'Retention': '360° Micro-Dial Occipital Fit',
+          'Certification': 'CPSC / CE EN1078 Certified',
+          'Weight': '225g (Size Medium)'
+        }
+      },
+      {
+        id: 'PDK-GR-005',
+        name: 'SCICON Aeroshade 2.0 Titanium',
+        category: 'Helmets & Gear',
+        subCategory: 'Eyewear',
+        price: 5400,
+        rating: 4.7,
+        reviews: 53,
+        badge: 'UV400 ADAPTIVE',
+        weight: '26 g',
+        material: 'TR90 Grilamid Frame',
+        drivetrain: 'Cat 1-3 Photochromic',
+        image: 'https://as.sciconsports.com/cdn/shop/files/EY440125-01-Aeroshade-Titanium-Crystal-Black-Photochromic-Grey-hero.jpg?v=1788775166&width=1813',
+        sizes: ['One Size (Adjustable Nosepad)'],
+        colors: ['Crystal Smoke / Cyan', 'Matte Black / Volt'],
+        description: 'Frameless cylindrical shield lens that automatically tints from dawn climbs to harsh tropical midday sun. Hydrophobic coating repels sweat and rain.',
+        specs: {
+          'Lens Tech': 'Photochromic Polycarbonate (15%–85% VLT)',
+          'Protection': '100% UV400 + Anti-Fog Venting',
+          'Frame': 'Ultra-light Swiss TR90 Grilamid',
+          'Included': 'Hard Case, Microfiber Pouch, Clear Lens',
+          'Weight': '26g'
+        }
+      },
+      {
+        id: 'PDK-CP-006',
+        name: 'Miche SWR Evo 50 Tubeless wheelset',
+        category: 'Components',
+        subCategory: 'Wheelsets',
+        price: 46500,
+        rating: 5.0,
+        reviews: 27,
+        badge: 'CERAMIC HUBS',
+        weight: '1,390 g',
+        material: 'T800/T1000 Carbon Rim',
+        drivetrain: '36T Ratchet Ceramic',
+        image: 'https://www.starbike.com/images/2025/miche-swr-evo-50-disc-ud-carbon-clincher-wheelset-front-rear-rd-50mm-clincher-tx12-100mm-tx12-142mm-1-hires.jpg',
+        sizes: ['700c Centerlock (Shimano HG)', '700c Centerlock (SRAM XDR)'],
+        colors: ['UD Matte Carbon'],
+        description: '21mm internal rim width optimized for 28c–30c tubeless tires. Laced with Sapim CX-Ray bladed spokes and low-drag ceramic bearings for instant acceleration.',
+        specs: {
+          'Rim Depth / Width': '50mm Depth / 28mm External / 21mm Internal',
+          'Hubs': 'Padyakero CNC Straight-Pull w/ Ceramic Bearings',
+          'Spokes': 'Sapim CX-Ray Aero Bladed (24H/24H)',
+          'Freehub': '36-Tooth Star Ratchet System',
+          'Pair Weight': '1,390g (Without Valves/Tape)'
+        }
+      },
+      {
+        id: 'PDK-CP-007',
+        name: 'iGPSPORT GPS Cycle Computer Binavi',
+        category: 'Components',
+        subCategory: 'Electronics & GPS',
+        price: 16900,
+        rating: 4.8,
+        reviews: 39,
+        badge: 'DUAL-BAND GNSS',
+        weight: '84 g',
+        material: 'CNC Alloy Bezel + Gorilla Glass',
+        drivetrain: 'ANT+ / BLE 5.2',
+        image: 'https://cavalierebici.it/cdn/shop/files/72791-large_default.jpg?v=1764963796&width=1946',
+        sizes: ['Standard Bundle', 'Sensor Kit (+HR/Cadence)'],
+        colors: ['Anodized Gunmetal'],
+        description: 'High-contrast 2.8-inch transflective display with real-time climb gradient profiling, Strava Live Segments, power meter telemetry, and 35-hour battery endurance.',
+        specs: {
+          'Display': '2.8" Color Anti-Glare Sapphire-Coated',
+          'Positioning': 'Multi-Band GNSS (GPS, GLONASS, Galileo, QZSS)',
+          'Connectivity': 'ANT+, Bluetooth 5.2, Wi-Fi Auto-Sync',
+          'Battery Life': 'Up to 35 Hours Active Navigation',
+          'Waterproof': 'IPX7 Submersible Rating'
+        }
+      },
+      {
+        id: 'PDK-GR-008',
+        name: 'Maap Beta Pro Aero Jersey',
+        category: 'Helmets & Gear',
+        subCategory: 'Technical Apparel',
+        price: 4200,
+        rating: 4.8,
+        reviews: 48,
+        badge: 'PRO FIT',
+        weight: '118 g',
+        material: 'Italian Micro-Mesh Aero Fabric',
+        drivetrain: 'YKK Camlock Zip',
+        image: 'https://www.etape22.com/cdn/shop/files/unnamed-2026-04-07T184519.541.jpg?v=1775602043&width=1800',
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+        colors: ['Carbon Black / Volt', 'Arctic Slate'],
+        description: 'Second-skin race cut featuring dimpled aero sleeves, laser-cut raw cuffs, UPF 50+ sun protection, and 3 reinforced rear cargo pockets plus a waterproof zip vault.',
+        specs: {
+          'Fabric': '78% Recycled Micro-Polyester, 22% Elastane',
+          'Ventilation': '3D Honeycomb Back Panel',
+          'Pockets': '3 Reinforced Gusseted + 1 Zippered Key Pocket',
+          'Visibility': '360° Reflective Telemetry Strips',
+          'Fit Profile': 'Compressive Race Aero Fit'
+        }
+      }
+    ];
+
+    // ==========================================
+    // 2. APPLICATION STATE
+    // ==========================================
+    const STORAGE_KEY_USER = 'padyakero_active_rider_v1';
+
+    let state = {
+      currentPage: 'home',
+      selectedProductId: 'PDK-BK-001',
+      selectedSize: '54cm (M)',
+      selectedColor: 'Stealth Carbon',
+      productQty: 1,
+      catalogCategory: 'All',
+      catalogSearch: '',
+      catalogSort: 'featured',
+      maxPrice: 200000,
+      cart: [],
+      user: null,
+      wishlist: ['PDK-BK-001', 'PDK-CP-006'],
+      orders: [
+        {
+          id: 'PDK-2026-8841',
+          date: 'Nov 24, 2026',
+          status: 'DELIVERED',
+          total: 46500,
+          payment: 'GCash Express',
+          items: [
+            { name: 'Apex 50mm Carbon Tubeless Wheelset', size: '700c Centerlock (Shimano HG)', qty: 1, price: 46500 }
+          ]
+        }
+      ],
+      lastOrder: null,
+      authTab: 'login'
+    };
+
+    /**
+     * Persists or clears the active authenticated rider in localStorage
+     * so session state remains intact across views while starting logged out on fresh load.
+     */
+    function persistUserSession(userObj) {
+      try {
+        if (userObj) {
+          localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(userObj));
+        } else {
+          localStorage.removeItem(STORAGE_KEY_USER);
+        }
+      } catch (err) {
+        // Ignore storage quota or restricted context errors safely
+      }
+    }
+
+    /**
+     * Routes to Rider Profile when signed in, or opens the Login & Registration screen when signed out.
+     */
+    function handleAccountButtonClick() {
+      if (state.user) {
+        navigate('profile');
+      } else {
+        navigate('auth');
+      }
+    }
+
+    /**
+     * Signs the rider out, clears session storage, and returns to the authentication view.
+     */
+    function handleSignOut() {
+      state.user = null;
+      persistUserSession(null);
+      updateHeaderUI();
+      showToast('Signed out of Padyakero Rider ID', 'info');
+      navigate('auth');
+    }
+
+    const formatPHP = (amount) => '₱' + amount.toLocaleString('en-PH');
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    // ==========================================
+    // 3. NAVIGATION & TOASTS
+    // ==========================================
+    function navigate(page, params = {}) {
+      state.currentPage = page;
+
+      if (params.category !== undefined) {
+        state.catalogCategory = params.category;
+      }
+      if (params.productId) {
+        const prod = PRODUCTS.find(p => p.id === params.productId);
+        if (prod) {
+          state.selectedProductId = prod.id;
+          state.selectedSize = prod.sizes[0];
+          state.selectedColor = prod.colors[0];
+          state.productQty = 1;
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateHeaderUI();
+      renderPage();
+    }
+
+    function updateHeaderUI() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('cart-badge');
+      if (badge) badge.textContent = totalItems;
+
+      const userLabel = document.getElementById('header-user-label');
+      if (userLabel) {
+        userLabel.textContent = state.user ? state.user.name.split(' ')[0].toUpperCase() : 'SIGN IN';
+      }
+
+      const mobileAuthActions = document.getElementById('mobile-auth-actions');
+      if (mobileAuthActions) {
+        if (state.user) {
+          mobileAuthActions.innerHTML = `
+            <button onclick="navigate('profile'); toggleMobileDrawer()" class="flex-1 py-3 px-3 rounded-lg bg-carbon-700 text-xs font-mono text-center text-volt-500 font-semibold">PROFILE (${state.user.name.split(' ')[0].toUpperCase()})</button>
+            <button onclick="handleSignOut(); toggleMobileDrawer()" class="flex-1 py-3 px-3 rounded-lg bg-carbon-700 text-xs font-mono text-center text-red-400 font-semibold">SIGN OUT</button>
+          `;
+        } else {
+          mobileAuthActions.innerHTML = `
+            <button onclick="navigate('auth'); toggleMobileDrawer()" class="flex-1 py-3 px-3 rounded-lg bg-carbon-700 text-xs font-mono text-center text-volt-500 font-semibold">LOGIN / REGISTER</button>
+            <button onclick="navigate('auth'); toggleMobileDrawer()" class="flex-1 py-3 px-3 rounded-lg bg-carbon-700 text-xs font-mono text-center text-slate-200 font-semibold">RIDER SIGN IN</button>
+          `;
+        }
+      }
+
+      document.querySelectorAll('.header-nav').forEach(btn => {
+        const navKey = btn.dataset.nav;
+        const isActive =
+          (state.currentPage === 'home' && navKey === 'home') ||
+          (state.currentPage === 'catalog' && navKey === state.catalogCategory);
+
+        if (isActive) {
+          btn.classList.add('text-volt-500', 'font-semibold');
+          btn.classList.remove('text-slate-300');
+        } else {
+          btn.classList.remove('text-volt-500', 'font-semibold');
+          btn.classList.add('text-slate-300');
+        }
+      });
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderColor = type === 'success' ? 'border-volt-500' : 'border-cyan-500';
+      const iconColor = type === 'success' ? 'text-volt-500' : 'text-cyan-400';
+
+      toast.className = `pointer-events-auto flex items-center gap-3 bg-carbon-800/95 backdrop-blur-md border-l-4 ${borderColor} border border-carbon-600 px-4 py-3 rounded-lg shadow-2xl text-xs font-mono text-white transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `<span class="${iconColor} font-bold">[SYS]</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // ==========================================
+    // 4. CART & WISHLIST ACTIONS
+    // ==========================================
+    function addToCart(productId, size = null, color = null, qty = 1) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const finalSize = size || product.sizes[0];
+      const finalColor = color || product.colors[0];
+
+      const existing = state.cart.find(
+        item => item.productId === productId && item.size === finalSize && item.color === finalColor
+      );
+
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ productId, size: finalSize, color: finalColor, qty });
+      }
+
+      updateHeaderUI();
+      showToast(`Added ${product.name} to Cart`, 'success');
+      if (state.currentPage === 'cart') renderPage();
+    }
+
+    function updateCartQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      updateHeaderUI();
+      renderPage();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      updateHeaderUI();
+      showToast('Item removed from Cart', 'info');
+      renderPage();
+    }
+
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      if (idx > -1) {
+        state.wishlist.splice(idx, 1);
+        showToast('Removed from Saved Gear', 'info');
+      } else {
+        state.wishlist.push(productId);
+        showToast('Saved to Rider Wishlist', 'success');
+      }
+      renderPage();
+    }
+
+    function getCartTotals() {
+      let subtotal = 0;
+      state.cart.forEach(item => {
+        const prod = PRODUCTS.find(p => p.id === item.productId);
+        if (prod) subtotal += prod.price * item.qty;
+      });
+      const shipping = subtotal > 15000 || subtotal === 0 ? 0 : 350;
+      const tax = Math.round(subtotal * 0.12);
+      return { subtotal, shipping, tax, total: subtotal + shipping };
+    }
+
+    // ==========================================
+    // 5. PAGE RENDERERS
+    // ==========================================
+    function renderPage() {
+      const container = document.getElementById('page-content');
+
+      switch (state.currentPage) {
+        case 'home':
+          container.innerHTML = renderHomePage();
+          break;
+        case 'catalog':
+          container.innerHTML = renderCatalogPage();
+          break;
+        case 'product':
+          container.innerHTML = renderProductDetailPage();
+          break;
+        case 'cart':
+          container.innerHTML = renderCartPage();
+          break;
+        case 'checkout':
+          container.innerHTML = renderCheckoutPage();
+          break;
+        case 'confirmation':
+          container.innerHTML = renderConfirmationPage();
+          break;
+        case 'auth':
+          container.innerHTML = state.user ? renderProfilePage() : renderAuthPage();
+          break;
+        case 'profile':
+          container.innerHTML = state.user ? renderProfilePage() : renderAuthPage();
+          break;
+      }
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function renderHomePage() {
+      const featuredProducts = PRODUCTS.slice(0, 4);
+
+      return `
+        <div class="space-y-10 sm:space-y-12 md:space-y-16">
+          <!-- HERO BANNER -->
+          <section class="relative rounded-2xl overflow-hidden bg-carbon-800 border border-carbon-600/80">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div class="lg:col-span-6 p-5 sm:p-8 md:p-10 lg:p-12 space-y-4 sm:space-y-5 z-10">
+                <h1 class="font-display font-bold text-2xl sm:text-4xl md:text-5xl tracking-tight text-white leading-[1.08]">
+                  ENGINEERED FOR <span class="text-transparent bg-clip-text bg-gradient-to-r from-volt-500 to-cyan-400">PURE VELOCITY.</span>
+                </h1>
+
+                <p class="text-xs sm:text-sm md:text-base text-slate-300 leading-relaxed max-w-xl">
+                  Wind-tunnel sculpted carbon frames, ceramic wheelsets, and precision cycling telemetry built for conquering mountain climbs, gravel routes, and fast group rides.
+                </p>
+
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-2 pb-1 border-y border-carbon-600/60 font-mono">
+                  <div>
+                    <div class="text-[9px] sm:text-[10px] text-slate-400">DRAG REDUCTION</div>
+                    <div class="text-xs sm:text-base font-bold text-volt-500">-18.4 W</div>
+                  </div>
+                  <div>
+                    <div class="text-[9px] sm:text-[10px] text-slate-400">FRAME WEIGHT</div>
+                    <div class="text-xs sm:text-base font-bold text-white">740 GRAMS</div>
+                  </div>
+                  <div>
+                    <div class="text-[9px] sm:text-[10px] text-slate-400">CARBON GRADE</div>
+                    <div class="text-xs sm:text-base font-bold text-cyan-400">T1100G UD</div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
+                  <button onclick="navigate('catalog', { category: 'All' })" class="px-5 sm:px-6 py-3 rounded-xl bg-volt-500 hover:bg-volt-400 text-carbon-950 font-mono font-bold text-xs sm:text-sm tracking-wide transition flex items-center justify-center gap-2 shadow-lg shadow-volt-500/15">
+                    <span>EXPLORE CATALOG</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </button>
+                  <button onclick="navigate('product', { productId: 'PDK-BK-001' })" class="px-4 sm:px-5 py-3 rounded-xl bg-carbon-900 hover:bg-carbon-700 border border-carbon-600 text-slate-200 font-mono text-xs sm:text-sm transition text-center">
+                    INSPECT VELOCE SL-R
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 h-60 sm:h-72 md:h-80 lg:h-full min-h-[260px] md:min-h-[340px] lg:min-h-[380px] relative overflow-hidden bg-carbon-950">
+                <img
+                  src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=1200&q=85"
+                  alt="Padyakero Carbon Aero Road Bike"
+                  onerror="this.src='https://placehold.co/800x600/121721/C8FF00?text=PADYAKERO+VELOCE+SL-R'"
+                  class="w-full h-full object-cover object-center opacity-90 hover:scale-105 transition-transform duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-carbon-900 via-transparent to-transparent lg:bg-gradient-to-r lg:from-carbon-800 lg:via-transparent lg:to-transparent"></div>
+
+                <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 bg-carbon-950/90 backdrop-blur-md border border-carbon-600 rounded-xl p-2.5 sm:p-3 font-mono text-[10px] sm:text-[11px] space-y-1 shadow-xl">
+                  <div class="flex items-center justify-between gap-3 sm:gap-4 text-slate-400">
+                    <span>MODEL</span>
+                    <span class="text-volt-500 font-bold">VELOCE SL-R</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-3 sm:gap-4 text-slate-400">
+                    <span>GROUPSET</span>
+                    <span class="text-white">ULTEGRA Di2 12S</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-3 sm:gap-4 text-slate-400">
+                    <span>PRICE</span>
+                    <span class="text-cyan-400 font-bold">₱168,500</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CATEGORIES -->
+          <section class="space-y-4">
+            <div class="flex items-center justify-between gap-4">
+              <h2 class="font-display font-bold text-lg sm:text-xl md:text-2xl tracking-tight text-white uppercase">SHOP BY CATEGORY</h2>
+              <button onclick="navigate('catalog', { category: 'All' })" class="font-mono text-xs text-slate-400 hover:text-volt-500 flex items-center gap-1 transition py-1">
+                <span>ALL EQUIPMENT</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              <div onclick="navigate('catalog', { category: 'Bikes' })" class="group cursor-pointer relative rounded-xl overflow-hidden bg-carbon-800 border border-carbon-600 hover:border-volt-500/70 transition p-5 flex flex-col justify-between min-h-[165px] sm:min-h-[175px]">
+                <img src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=800&q=80" alt="Bicycles" class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-45 group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-carbon-950 via-carbon-900/60 to-transparent"></div>
+                <div class="relative z-10 flex justify-between items-start">
+                  <span class="px-2 py-0.5 rounded bg-carbon-950/80 border border-carbon-600 font-mono text-[10px] text-volt-500">BICYCLES</span>
+                  <span class="w-8 h-8 rounded-lg bg-carbon-900/90 border border-carbon-600 flex items-center justify-center text-slate-300 group-hover:bg-volt-500 group-hover:text-carbon-950 transition">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </span>
+                </div>
+                <div class="relative z-10 mt-8">
+                  <h3 class="font-display font-bold text-base sm:text-lg text-white">ROAD, GRAVEL & XC BIKES</h3>
+                  <p class="text-xs text-slate-300 mt-0.5">Aero Road, Gravel & XC Carbon Rigs</p>
+                </div>
+              </div>
+
+              <div onclick="navigate('catalog', { category: 'Helmets & Gear' })" class="group cursor-pointer relative rounded-xl overflow-hidden bg-carbon-800 border border-carbon-600 hover:border-volt-500/70 transition p-5 flex flex-col justify-between min-h-[165px] sm:min-h-[175px]">
+                <img src="https://images.unsplash.com/photo-1557687790-902ede7ab58c?auto=format&fit=crop&w=800&q=80" alt="Aero Gear" class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-45 group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-carbon-950 via-carbon-900/60 to-transparent"></div>
+                <div class="relative z-10 flex justify-between items-start">
+                  <span class="px-2 py-0.5 rounded bg-carbon-950/80 border border-carbon-600 font-mono text-[10px] text-cyan-400">HELMET & GEAR</span>
+                  <span class="w-8 h-8 rounded-lg bg-carbon-900/90 border border-carbon-600 flex items-center justify-center text-slate-300 group-hover:bg-volt-500 group-hover:text-carbon-950 transition">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </span>
+                </div>
+                <div class="relative z-10 mt-8">
+                  <h3 class="font-display font-bold text-base sm:text-lg text-white">HELMETS, EYEWEAR & JERSEYS</h3>
+                  <p class="text-xs text-slate-300 mt-0.5">MIPS Protection, Photochromic Eyewear & Jerseys</p>
+                </div>
+              </div>
+
+              <div onclick="navigate('catalog', { category: 'Components' })" class="group cursor-pointer relative rounded-xl overflow-hidden bg-carbon-800 border border-carbon-600 hover:border-volt-500/70 transition p-5 flex flex-col justify-between min-h-[165px] sm:min-h-[175px] sm:col-span-2 lg:col-span-1">
+                <img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=800&q=80" alt="Components" class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-45 group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-carbon-950 via-carbon-900/60 to-transparent"></div>
+                <div class="relative z-10 flex justify-between items-start">
+                  <span class="px-2 py-0.5 rounded bg-carbon-950/80 border border-carbon-600 font-mono text-[10px] text-volt-500">COMPONENTS</span>
+                  <span class="w-8 h-8 rounded-lg bg-carbon-900/90 border border-carbon-600 flex items-center justify-center text-slate-300 group-hover:bg-volt-500 group-hover:text-carbon-950 transition">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </span>
+                </div>
+                <div class="relative z-10 mt-8">
+                  <h3 class="font-display font-bold text-base sm:text-lg text-white">50MM WHEELS & GPS</h3>
+                  <p class="text-xs text-slate-300 mt-0.5">50mm Ceramic Wheelsets & Dual-Band GPS</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FEATURED BIKES & EQUIPMENT -->
+          <section class="space-y-4">
+            <div class="flex items-center justify-between gap-4">
+              <h2 class="font-display font-bold text-lg sm:text-xl md:text-2xl tracking-tight text-white uppercase">FEATURED BIKES & EQUIPMENT</h2>
+              <button onclick="navigate('catalog')" class="font-mono text-xs text-volt-500 hover:underline py-1">VIEW FULL CATALOG →</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              ${featuredProducts.map(prod => renderProductCard(prod)).join('')}
+            </div>
+          </section>
+
+          <!-- TECHNICAL SERVICE STRIP -->
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-carbon-800/70 border border-carbon-600/70 rounded-xl p-4 sm:p-5">
+            <div class="flex items-start gap-3">
+              <div class="p-2.5 rounded-lg bg-carbon-900 border border-carbon-600 text-volt-500 shrink-0">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-mono text-xs font-bold text-white">5-YEAR CARBON WARRANTY</h4>
+                <p class="text-xs text-slate-400 mt-0.5">Structural frame coverage & crash replacement program.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="p-2.5 rounded-lg bg-carbon-900 border border-carbon-600 text-cyan-400 shrink-0">
+                <i data-lucide="wrench" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-mono text-xs font-bold text-white">PRO MECHANIC TORQUE-CHECK</h4>
+                <p class="text-xs text-slate-400 mt-0.5">Every bike is calibrated & firmware-updated prior to dispatch.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="p-2.5 rounded-lg bg-carbon-900 border border-carbon-600 text-volt-500 shrink-0">
+                <i data-lucide="truck" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-mono text-xs font-bold text-white">NATIONWIDE INSURED COURIER</h4>
+                <p class="text-xs text-slate-400 mt-0.5">Free padded bike-box shipping on orders above ₱15,000.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderProductCard(prod) {
+      const isSaved = state.wishlist.includes(prod.id);
+      return `
+        <div class="group bg-carbon-800 border border-carbon-600/80 hover:border-volt-500/70 rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg">
+          <div>
+            <div class="relative h-48 bg-carbon-950 overflow-hidden cursor-pointer" onclick="navigate('product', { productId: '${prod.id}' })">
+              <img
+                src="${prod.image}"
+                alt="${prod.name}"
+                onerror="this.src='https://placehold.co/600x400/121721/C8FF00?text=${encodeURIComponent(prod.name)}'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-carbon-900/90 via-transparent to-transparent"></div>
+
+              <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-carbon-950/90 border border-carbon-600 font-mono text-[10px] font-semibold text-volt-500">
+                  ${prod.badge}
+                </span>
+                <button onclick="event.stopPropagation(); toggleWishlist('${prod.id}')" class="w-7 h-7 rounded-lg bg-carbon-950/85 border border-carbon-600 flex items-center justify-center ${isSaved ? 'text-volt-500' : 'text-slate-400 hover:text-white'} transition" title="Save to Wishlist">
+                  <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}"></i>
+                </button>
+              </div>
+
+              <div class="absolute bottom-2.5 left-2.5 font-mono text-[10px] text-slate-300 bg-carbon-950/80 px-2 py-0.5 rounded border border-carbon-700">
+                WT: <span class="text-cyan-400 font-semibold">${prod.weight}</span>
+              </div>
+            </div>
+
+            <div class="p-4 space-y-2">
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span class="truncate pr-2">${prod.subCategory.toUpperCase()}</span>
+                <span class="text-volt-500 shrink-0">★ ${prod.rating} (${prod.reviews})</span>
+              </div>
+
+              <h3 onclick="navigate('product', { productId: '${prod.id}' })" class="cursor-pointer font-display font-bold text-base text-white group-hover:text-volt-500 transition line-clamp-1">
+                ${prod.name}
+              </h3>
+
+              <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                ${prod.description}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 pt-2.5 border-t border-carbon-700/60 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10px] font-mono text-slate-500">MSRP</div>
+              <div class="font-mono font-bold text-sm sm:text-base text-white truncate">${formatPHP(prod.price)}</div>
+            </div>
+            <button onclick="addToCart('${prod.id}')" class="px-3 py-2.5 rounded-lg bg-carbon-700 hover:bg-volt-500 text-slate-100 hover:text-carbon-950 border border-carbon-600 hover:border-volt-500 font-mono text-[11px] sm:text-xs font-semibold transition flex items-center gap-1.5 shrink-0">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>ADD TO BAG</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCatalogPage() {
+      const categories = ['All', 'Bikes', 'Helmets & Gear', 'Components'];
+
+      let filtered = PRODUCTS.filter(p => {
+        const matchCat = state.catalogCategory === 'All' || p.category === state.catalogCategory;
+        const matchSearch = p.name.toLowerCase().includes(state.catalogSearch.toLowerCase()) ||
+                            p.subCategory.toLowerCase().includes(state.catalogSearch.toLowerCase()) ||
+                            p.material.toLowerCase().includes(state.catalogSearch.toLowerCase());
+        const matchPrice = p.price <= state.maxPrice;
+        return matchCat && matchSearch && matchPrice;
+      });
+
+      if (state.catalogSort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      else if (state.catalogSort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+      else if (state.catalogSort === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+
+      return `
+        <div class="space-y-5 sm:space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-end gap-3 sm:gap-4 border-b border-carbon-700 pb-4 sm:pb-5">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
+              <div class="relative flex-1 sm:w-60 md:w-64">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input
+                  id="catalog-search"
+                  type="text"
+                  value="${state.catalogSearch}"
+                  oninput="state.catalogSearch = this.value; renderPage();"
+                  placeholder="Search carbon, Di2, MIPS..."
+                  class="w-full bg-carbon-800 border border-carbon-600 rounded-lg pl-9 pr-3 py-2.5 sm:py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-volt-500"
+                />
+              </div>
+
+              <select
+                onchange="state.catalogSort = this.value; renderPage();"
+                class="bg-carbon-800 border border-carbon-600 rounded-lg px-3 py-2.5 sm:py-2 text-xs font-mono text-slate-200 focus:outline-none focus:border-volt-500"
+              >
+                <option value="featured" ${state.catalogSort === 'featured' ? 'selected' : ''}>SORT: FEATURED</option>
+                <option value="price-asc" ${state.catalogSort === 'price-asc' ? 'selected' : ''}>PRICE: LOW → HIGH</option>
+                <option value="price-desc" ${state.catalogSort === 'price-desc' ? 'selected' : ''}>PRICE: HIGH → LOW</option>
+                <option value="rating" ${state.catalogSort === 'rating' ? 'selected' : ''}>TOP RATED</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-carbon-800/60 p-3.5 sm:p-4 rounded-xl border border-carbon-700">
+            <div class="flex flex-wrap items-center gap-2">
+              ${categories.map(cat => `
+                <button
+                  onclick="state.catalogCategory = '${cat}'; updateHeaderUI(); renderPage();"
+                  class="px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-lg font-mono text-[11px] sm:text-xs font-semibold transition ${
+                    state.catalogCategory === cat
+                      ? 'bg-volt-500 text-carbon-950'
+                      : 'bg-carbon-900 text-slate-300 hover:bg-carbon-700 border border-carbon-600/70'
+                  }"
+                >
+                  ${cat.toUpperCase()}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-start gap-3 font-mono text-xs pt-2 md:pt-0 border-t md:border-t-0 border-carbon-700/70">
+              <span class="text-slate-400 shrink-0">MAX BUDGET:</span>
+              <input
+                type="range"
+                min="5000"
+                max="200000"
+                step="5000"
+                value="${state.maxPrice}"
+                oninput="state.maxPrice = Number(this.value); renderPage();"
+                class="accent-volt-500 flex-1 sm:w-36 md:w-40 cursor-pointer"
+              />
+              <span class="text-cyan-400 font-bold w-20 sm:w-24 text-right shrink-0">${formatPHP(state.maxPrice)}</span>
+            </div>
+          </div>
+
+          ${filtered.length > 0 ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              ${filtered.map(prod => renderProductCard(prod)).join('')}
+            </div>
+          ` : `
+            <div class="text-center py-16 px-4 bg-carbon-800/40 rounded-2xl border border-carbon-700 space-y-3">
+              <p class="font-mono text-sm text-slate-300">NO EQUIPMENT MATCHES CURRENT TELEMETRY FILTERS.</p>
+              <button onclick="state.catalogCategory='All'; state.catalogSearch=''; state.maxPrice=200000; updateHeaderUI(); renderPage();" class="px-4 py-2.5 rounded-lg bg-volt-500 text-carbon-950 font-mono text-xs font-bold">
+                RESET FILTERS
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderProductDetailPage() {
+      const prod = PRODUCTS.find(p => p.id === state.selectedProductId) || PRODUCTS[0];
+      const isSaved = state.wishlist.includes(prod.id);
+
+      return `
+        <div class="space-y-6 sm:space-y-8">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] sm:text-xs text-slate-400">
+            <button onclick="navigate('home')" class="hover:text-volt-500 py-0.5">HOME</button>
+            <span>/</span>
+            <button onclick="navigate('catalog', { category: '${prod.category}' })" class="hover:text-volt-500 py-0.5">${prod.category.toUpperCase()}</button>
+            <span>/</span>
+            <span class="text-volt-500 py-0.5">${prod.id}</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="relative rounded-2xl overflow-hidden bg-carbon-800 border border-carbon-600 aspect-[4/3]">
+                <img
+                  src="${prod.image}"
+                  alt="${prod.name}"
+                  onerror="this.src='https://placehold.co/900x675/121721/C8FF00?text=${encodeURIComponent(prod.name)}'"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute top-3 left-3 sm:top-4 sm:left-4 flex flex-wrap gap-2 pr-3">
+                  <span class="px-2.5 sm:px-3 py-1 rounded-md bg-carbon-950/90 border border-volt-500/50 font-mono text-[10px] sm:text-xs font-bold text-volt-500">
+                    ${prod.badge}
+                  </span>
+                  <span class="px-2.5 sm:px-3 py-1 rounded-md bg-carbon-950/90 border border-carbon-600 font-mono text-[10px] sm:text-xs text-cyan-400">
+                    IN STOCK // READY TO SHIP
+                  </span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="bg-carbon-800 border border-carbon-700 rounded-xl p-3.5">
+                  <div class="font-mono text-[10px] text-slate-400">MASS / WEIGHT</div>
+                  <div class="font-mono font-bold text-sm sm:text-base text-white mt-0.5">${prod.weight}</div>
+                </div>
+                <div class="bg-carbon-800 border border-carbon-700 rounded-xl p-3.5">
+                  <div class="font-mono text-[10px] text-slate-400">CHASSIS / BUILD</div>
+                  <div class="font-mono font-bold text-xs sm:text-sm text-cyan-400 mt-0.5 truncate">${prod.material}</div>
+                </div>
+                <div class="bg-carbon-800 border border-carbon-700 rounded-xl p-3.5">
+                  <div class="font-mono text-[10px] text-slate-400">SPEC SYSTEM</div>
+                  <div class="font-mono font-bold text-xs sm:text-sm text-volt-500 mt-0.5 truncate">${prod.drivetrain}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-carbon-800/80 border border-carbon-600 rounded-2xl p-5 sm:p-6 space-y-6 flex flex-col justify-between">
+              <div class="space-y-5">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-slate-400">
+                    <span>SKU: ${prod.id}</span>
+                    <span class="text-volt-500">★ ${prod.rating} (${prod.reviews} REVIEWS)</span>
+                  </div>
+                  <h1 class="font-display font-bold text-xl sm:text-2xl md:text-3xl text-white mt-1.5">${prod.name}</h1>
+                  <div class="font-mono font-bold text-xl sm:text-2xl md:text-3xl text-volt-500 mt-3">
+                    ${formatPHP(prod.price)}
+                    <span class="text-xs font-normal text-slate-400 ml-1">VAT INCL.</span>
+                  </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${prod.description}</p>
+
+                <div class="space-y-2">
+                  <label class="block font-mono text-xs text-slate-400">COLORWAY: <span class="text-white font-semibold">${state.selectedColor}</span></label>
+                  <div class="flex flex-wrap gap-2">
+                    ${prod.colors.map(color => `
+                      <button
+                        onclick="state.selectedColor = '${color}'; renderPage();"
+                        class="px-3.5 py-2 rounded-lg font-mono text-xs border transition ${
+                          state.selectedColor === color
+                            ? 'bg-carbon-900 border-volt-500 text-volt-500 font-bold'
+                            : 'bg-carbon-900/50 border-carbon-600 text-slate-300 hover:border-slate-400'
+                        }"
+                      >
+                        ${color}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <label class="block font-mono text-xs text-slate-400">SIZE / SPEC: <span class="text-cyan-400 font-semibold">${state.selectedSize}</span></label>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${prod.sizes.map(sz => `
+                      <button
+                        onclick="state.selectedSize = '${sz}'; renderPage();"
+                        class="px-3 py-2.5 rounded-lg font-mono text-xs border text-left transition ${
+                          state.selectedSize === sz
+                            ? 'bg-volt-500/15 border-volt-500 text-white font-bold'
+                            : 'bg-carbon-900/50 border-carbon-600 text-slate-300 hover:border-slate-400'
+                        }"
+                      >
+                        ${sz}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="pt-2 space-y-3">
+                  <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3">
+                    <div class="flex items-center bg-carbon-900 border border-carbon-600 rounded-xl overflow-hidden shrink-0">
+                      <button onclick="state.productQty = Math.max(1, state.productQty - 1); renderPage();" class="px-3.5 py-3 text-slate-300 hover:text-volt-500 font-mono font-bold">-</button>
+                      <span class="px-3 py-3 font-mono text-sm font-bold text-white">${state.productQty}</span>
+                      <button onclick="state.productQty += 1; renderPage();" class="px-3.5 py-3 text-slate-300 hover:text-volt-500 font-mono font-bold">+</button>
+                    </div>
+
+                    <button
+                      onclick="addToCart('${prod.id}', state.selectedSize, state.selectedColor, state.productQty)"
+                      class="flex-1 min-w-[160px] py-3.5 px-4 sm:px-5 rounded-xl bg-volt-500 hover:bg-volt-400 text-carbon-950 font-mono font-bold text-xs sm:text-sm tracking-wide transition flex items-center justify-center gap-2 shadow-lg shadow-volt-500/15"
+                    >
+                      <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0"></i>
+                      <span>ADD TO BAG</span>
+                    </button>
+
+                    <button
+                      onclick="toggleWishlist('${prod.id}')"
+                      class="p-3.5 rounded-xl bg-carbon-900 border border-carbon-600 hover:border-volt-500 ${isSaved ? 'text-volt-500' : 'text-slate-300'} transition shrink-0"
+                      title="Bookmark Spec"
+                    >
+                      <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+                    </button>
+                  </div>
+
+                  <button
+                    onclick="addToCart('${prod.id}', state.selectedSize, state.selectedColor, state.productQty); navigate('checkout');"
+                    class="w-full py-3 rounded-xl bg-carbon-900 hover:bg-carbon-700 border border-cyan-500/50 text-cyan-400 font-mono font-semibold text-xs tracking-wider transition"
+                  >
+                    EXPRESS BUY NOW →
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-carbon-700 space-y-2.5">
+                <h3 class="font-mono text-xs font-bold text-white uppercase tracking-wider">TECHNICAL SPECIFICATION SHEET</h3>
+                <div class="divide-y divide-carbon-700/70 bg-carbon-900/70 rounded-xl border border-carbon-700 px-3.5">
+                  ${Object.entries(prod.specs).map(([key, val]) => `
+                    <div class="py-2.5 flex flex-col xs:flex-row sm:flex-row sm:justify-between gap-1 sm:gap-4 text-xs">
+                      <span class="font-mono text-slate-400">${key}</span>
+                      <span class="font-medium text-slate-100 sm:text-right">${val}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCartPage() {
+      const { subtotal, shipping, tax, total } = getCartTotals();
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-carbon-700 pb-4">
+            <div>
+              <h1 class="font-display font-bold text-xl sm:text-2xl md:text-3xl text-white">SHOPPING BAG</h1>
+            </div>
+            <button onclick="navigate('catalog')" class="font-mono text-xs text-slate-400 hover:text-volt-500 py-1">← CONTINUE SHOPPING</button>
+          </div>
+
+          ${state.cart.length === 0 ? `
+            <div class="text-center py-14 sm:py-16 px-4 bg-carbon-800/50 border border-carbon-700 rounded-2xl space-y-4">
+              <div class="w-14 h-14 rounded-2xl bg-carbon-900 border border-carbon-600 mx-auto flex items-center justify-center text-slate-400">
+                <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+              </div>
+              <h2 class="font-display font-bold text-lg sm:text-xl text-white">YOUR BAG IS EMPTY</h2>
+              <p class="text-xs text-slate-400 max-w-md mx-auto">Explore carbon road bikes, gravel rigs, MIPS helmets, and wheelsets to start your build.</p>
+              <button onclick="navigate('catalog')" class="px-6 py-3 rounded-xl bg-volt-500 text-carbon-950 font-mono font-bold text-xs">
+                EXPLORE CATALOG
+              </button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+              <div class="lg:col-span-8 space-y-3">
+                ${state.cart.map((item, idx) => {
+                  const prod = PRODUCTS.find(p => p.id === item.productId);
+                  if (!prod) return '';
+                  return `
+                    <div class="bg-carbon-800 border border-carbon-600/80 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div class="flex items-start sm:items-center gap-3.5 sm:gap-4 min-w-0">
+                        <img
+                          src="${prod.image}"
+                          alt="${prod.name}"
+                          onclick="navigate('product', { productId: '${prod.id}' })"
+                          class="cursor-pointer w-16 h-16 sm:w-20 sm:h-20 rounded-lg object-cover bg-carbon-950 border border-carbon-700 shrink-0"
+                        />
+                        <div class="space-y-1 min-w-0">
+                          <div class="font-mono text-[10px] text-cyan-400 truncate">${prod.id} // ${prod.subCategory}</div>
+                          <h3 onclick="navigate('product', { productId: '${prod.id}' })" class="cursor-pointer font-display font-bold text-sm sm:text-base text-white hover:text-volt-500 transition truncate">
+                            ${prod.name}
+                          </h3>
+                          <div class="flex flex-wrap gap-1.5 sm:gap-2 font-mono text-[10px] sm:text-[11px] text-slate-400">
+                            <span class="bg-carbon-900 px-2 py-0.5 rounded border border-carbon-700">SIZE: ${item.size}</span>
+                            <span class="bg-carbon-900 px-2 py-0.5 rounded border border-carbon-700">COLOR: ${item.color}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 pt-3 sm:pt-0 border-t sm:border-t-0 border-carbon-700">
+                        <div class="flex items-center bg-carbon-900 border border-carbon-600 rounded-lg">
+                          <button onclick="updateCartQty(${idx}, -1)" class="px-3 py-1.5 font-mono text-xs text-slate-300 hover:text-volt-500">-</button>
+                          <span class="px-2.5 py-1.5 font-mono text-xs font-bold text-white">${item.qty}</span>
+                          <button onclick="updateCartQty(${idx}, 1)" class="px-3 py-1.5 font-mono text-xs text-slate-300 hover:text-volt-500">+</button>
+                        </div>
+
+                        <div class="text-right min-w-[85px] sm:min-w-[95px]">
+                          <div class="font-mono font-bold text-sm text-white">${formatPHP(prod.price * item.qty)}</div>
+                          <div class="font-mono text-[10px] text-slate-500">${formatPHP(prod.price)} ea</div>
+                        </div>
+
+                        <button onclick="removeCartItem(${idx})" class="p-2 rounded-lg bg-carbon-900 hover:bg-red-500/20 text-slate-400 hover:text-red-400 border border-carbon-700 transition shrink-0" title="Remove Item">
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="lg:col-span-4 bg-carbon-800 border border-carbon-600 rounded-2xl p-5 space-y-5">
+                <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-white border-b border-carbon-700 pb-3">
+                  ORDER SUMMARY
+                </h2>
+
+                <div class="space-y-2.5 text-xs font-mono">
+                  <div class="flex justify-between text-slate-300">
+                    <span>SUBTOTAL</span>
+                    <span>${formatPHP(subtotal)}</span>
+                  </div>
+                  <div class="flex justify-between text-slate-300">
+                    <span>INSURED SHIPPING</span>
+                    <span class="${shipping === 0 ? 'text-volt-500' : ''}">${shipping === 0 ? 'FREE' : formatPHP(shipping)}</span>
+                  </div>
+                  <div class="flex justify-between text-slate-400">
+                    <span>VAT (12% INCL.)</span>
+                    <span>${formatPHP(tax)}</span>
+                  </div>
+                  <div class="pt-3 border-t border-carbon-700 flex justify-between items-baseline">
+                    <span class="text-white font-bold">TOTAL PAYABLE</span>
+                    <span class="text-lg sm:text-xl font-bold text-volt-500">${formatPHP(total)}</span>
+                  </div>
+                </div>
+
+                ${shipping === 0 ? `
+                  <div class="p-2.5 rounded-lg bg-volt-500/10 border border-volt-500/30 font-mono text-[11px] text-volt-500 flex items-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+                    <span>FREE INSURED COURIER UNLOCKED</span>
+                  </div>
+                ` : ''}
+
+                <button onclick="navigate('checkout')" class="w-full py-3.5 rounded-xl bg-volt-500 hover:bg-volt-400 text-carbon-950 font-mono font-bold text-xs tracking-wider transition flex items-center justify-center gap-2 shadow-lg shadow-volt-500/15">
+                  <span>PROCEED TO CHECKOUT</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderCheckoutPage() {
+      const { subtotal, shipping, total } = getCartTotals();
+      const user = state.user || {
+        name: 'Juan Dela Cruz',
+        email: 'rider@padyakero.ph',
+        phone: '+63 917 000 0000',
+        address: '123 Ayala Avenue, Makati City, Metro Manila'
+      };
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-carbon-700 pb-4">
+            <div>
+              <span class="font-mono text-[11px] sm:text-xs text-cyan-400">ENCRYPTED DISPATCH // STEP 02 OF 03</span>
+              <h1 class="font-display font-bold text-xl sm:text-2xl md:text-3xl text-white mt-0.5">CHECKOUT</h1>
+            </div>
+            <button onclick="navigate('cart')" class="font-mono text-xs text-slate-400 hover:text-volt-500 py-1">← BACK TO CART</button>
+          </div>
+
+          <form onsubmit="handlePlaceOrder(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="bg-carbon-800 border border-carbon-600 rounded-2xl p-5 sm:p-6 space-y-4">
+                <div class="flex items-center gap-2 font-mono text-xs font-bold text-volt-500">
+                  <span class="w-5 h-5 rounded bg-volt-500 text-carbon-950 flex items-center justify-center">1</span>
+                  <span>RIDER & DISPATCH DETAILS</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block font-mono text-[11px] text-slate-400 mb-1">FULL NAME</label>
+                    <input type="text" id="chk-name" required value="${user.name}" class="w-full bg-carbon-900 border border-carbon-600 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-volt-500">
+                  </div>
+                  <div>
+                    <label class="block font-mono text-[11px] text-slate-400 mb-1">MOBILE NUMBER</label>
+                    <input type="text" id="chk-phone" required value="${user.phone}" class="w-full bg-carbon-900 border border-carbon-600 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-volt-500">
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block font-mono text-[11px] text-slate-400 mb-1">EMAIL ADDRESS</label>
+                    <input type="email" id="chk-email" required value="${user.email}" class="w-full bg-carbon-900 border border-carbon-600 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-volt-500">
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block font-mono text-[11px] text-slate-400 mb-1">DELIVERY ADDRESS</label>
+                    <textarea id="chk-address" rows="2" required class="w-full bg-carbon-900 border border-carbon-600 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-volt-500">${user.address}</textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-carbon-800 border border-carbon-600 rounded-2xl p-5 sm:p-6 space-y-4">
+                <div class="flex items-center gap-2 font-mono text-xs font-bold text-volt-500">
+                  <span class="w-5 h-5 rounded bg-volt-500 text-carbon-950 flex items-center justify-center">2</span>
+                  <span>PAYMENT METHOD</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="paymentMethod" value="GCash / Maya QR" checked class="peer sr-only">
+                    <div class="p-3.5 rounded-xl bg-carbon-900 border border-carbon-600 peer-checked:border-volt-500 peer-checked:bg-volt-500/10 transition">
+                      <div class="font-mono text-xs font-bold text-white">GCASH / MAYA</div>
+                      <div class="text-[11px] text-slate-400 mt-0.5">Instant E-Wallet</div>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="radio" name="paymentMethod" value="Credit / Debit Card" class="peer sr-only">
+                    <div class="p-3.5 rounded-xl bg-carbon-900 border border-carbon-600 peer-checked:border-volt-500 peer-checked:bg-volt-500/10 transition">
+                      <div class="font-mono text-xs font-bold text-white">CREDIT CARD</div>
+                      <div class="text-[11px] text-slate-400 mt-0.5">Visa / Mastercard</div>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="radio" name="paymentMethod" value="Cash on Delivery" class="peer sr-only">
+                    <div class="p-3.5 rounded-xl bg-carbon-900 border border-carbon-600 peer-checked:border-volt-500 peer-checked:bg-volt-500/10 transition">
+                      <div class="font-mono text-xs font-bold text-white">COD DISPATCH</div>
+                      <div class="text-[11px] text-slate-400 mt-0.5">Pay upon arrival</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-carbon-800 border border-carbon-600 rounded-2xl p-5 sm:p-6 space-y-5">
+              <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-white border-b border-carbon-700 pb-3">
+                ORDER MANIFEST (${state.cart.reduce((s, i) => s + i.qty, 0)} ITEMS)
+              </h2>
+
+              <div class="space-y-3 max-h-60 overflow-y-auto pr-1">
+                ${state.cart.map(item => {
+                  const p = PRODUCTS.find(x => x.id === item.productId);
+                  if (!p) return '';
+                  return `
+                    <div class="flex justify-between items-start gap-3 text-xs">
+                      <div class="min-w-0">
+                        <div class="font-semibold text-white truncate">${p.name} <span class="font-mono text-volt-500">×${item.qty}</span></div>
+                        <div class="font-mono text-[10px] text-slate-400">${item.size} // ${item.color}</div>
+                      </div>
+                      <span class="font-mono font-semibold text-slate-200 shrink-0">${formatPHP(p.price * item.qty)}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="pt-3 border-t border-carbon-700 space-y-2 font-mono text-xs">
+                <div class="flex justify-between text-slate-400">
+                  <span>SUBTOTAL</span>
+                  <span>${formatPHP(subtotal)}</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                  <span>COURIER FEE</span>
+                  <span class="text-volt-500">${shipping === 0 ? 'FREE' : formatPHP(shipping)}</span>
+                </div>
+                <div class="pt-2 border-t border-carbon-700 flex justify-between items-baseline">
+                  <span class="text-white font-bold">TOTAL DUE</span>
+                  <span class="text-lg sm:text-xl font-bold text-volt-500">${formatPHP(total)}</span>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-volt-500 hover:bg-volt-400 text-carbon-950 font-mono font-bold text-xs sm:text-sm tracking-wider transition flex items-center justify-center gap-2 shadow-lg shadow-volt-500/20">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+                <span>PLACE ORDER</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function handlePlaceOrder(e) {
+      e.preventDefault();
+      if (state.cart.length === 0) {
+        showToast('Your cart is empty!', 'info');
+        return;
+      }
+
+      const name = document.getElementById('chk-name').value;
+      const address = document.getElementById('chk-address').value;
+      const paymentEl = document.querySelector('input[name="paymentMethod"]:checked');
+      const payment = paymentEl ? paymentEl.value : 'GCash / Maya QR';
+      const { total } = getCartTotals();
+
+      const orderItems = state.cart.map(item => {
+        const p = PRODUCTS.find(x => x.id === item.productId);
+        return {
+          name: p ? p.name : item.productId,
+          size: item.size,
+          qty: item.qty,
+          price: p ? p.price * item.qty : 0
+        };
+      });
+
+      const newOrder = {
+        id: 'PDK-2026-' + Math.floor(1000 + Math.random() * 9000),
+        date: 'Dec 09, 2026',
+        status: 'PREPARING BUILD',
+        customer: name,
+        address: address,
+        payment: payment,
+        total: total,
+        items: orderItems
+      };
+
+      state.orders.unshift(newOrder);
+      state.lastOrder = newOrder;
+      state.cart = [];
+      updateHeaderUI();
+      showToast(`Order ${newOrder.id} Confirmed!`, 'success');
+      navigate('confirmation');
+    }
+
+    function renderConfirmationPage() {
+      const order = state.lastOrder || state.orders[0];
+
+      return `
+        <div class="max-w-2xl mx-auto py-2 sm:py-4 space-y-6">
+          <div class="bg-carbon-800 border border-volt-500/50 rounded-2xl p-5 sm:p-8 text-center space-y-4">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-volt-500/15 border border-volt-500 mx-auto flex items-center justify-center text-volt-500">
+              <i data-lucide="check-circle" class="w-7 h-7 sm:w-8 sm:h-8"></i>
+            </div>
+
+            <div class="space-y-1">
+              <span class="font-mono text-[11px] sm:text-xs text-volt-500 tracking-widest">DISPATCH AUTHORIZED // STEP 03 OF 03</span>
+              <h1 class="font-display font-bold text-xl sm:text-2xl md:text-3xl text-white">ORDER CONFIRMED</h1>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
+                Our Padyakero mechanics have received your order and started pre-delivery inspection.
+              </p>
+            </div>
+
+            <div class="bg-carbon-900 border border-carbon-700 rounded-xl p-4 text-left font-mono text-[11px] sm:text-xs space-y-2.5">
+              <div class="flex flex-wrap justify-between gap-1 border-b border-carbon-800 pb-2">
+                <span class="text-slate-400">ORDER REFERENCE</span>
+                <span class="text-volt-500 font-bold">${order.id}</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-400">DATE</span>
+                <span class="text-white text-right">${order.date}</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-400">PAYMENT METHOD</span>
+                <span class="text-cyan-400 text-right">${order.payment}</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-400">ESTIMATED ARRIVAL</span>
+                <span class="text-white text-right">2–3 BUSINESS DAYS</span>
+              </div>
+              ${order.address ? `
+                <div class="pt-2 border-t border-carbon-800">
+                  <span class="text-slate-400 block mb-1">DELIVERY ADDRESS:</span>
+                  <span class="text-slate-200 break-words">${order.address}</span>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="bg-carbon-900/60 border border-carbon-700 rounded-xl p-4 text-left space-y-2">
+              <div class="font-mono text-[11px] text-slate-400 uppercase">ORDER ITEMS</div>
+              ${order.items.map(it => `
+                <div class="flex justify-between items-start gap-3 text-xs py-1 border-b border-carbon-800/80 last:border-0">
+                  <span class="text-slate-200">${it.name} <span class="font-mono text-slate-400">(${it.size}) ×${it.qty}</span></span>
+                  <span class="font-mono font-semibold text-white shrink-0">${formatPHP(it.price)}</span>
+                </div>
+              `).join('')}
+              <div class="pt-2 flex justify-between font-mono text-sm font-bold">
+                <span class="text-white">TOTAL PAID</span>
+                <span class="text-volt-500">${formatPHP(order.total)}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button onclick="navigate('profile')" class="flex-1 py-3 px-4 rounded-xl bg-volt-500 hover:bg-volt-400 text-carbon-950 font-mono font-bold text-xs transition">
+                VIEW IN RIDER PROFILE
+              </button>
+              <button onclick="navigate('catalog')" class="flex-1 py-3 px-4 rounded-xl bg-carbon-900 hover:bg-carbon-700 border border-carbon-600 text-slate-200 font-mono font-semibold text-xs transition">
+                CONTINUE SHOPPING
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAuthPage() {
+      const isLogin = state.authTab === 'login';
+
+      return `
+        <div class="max-w-4xl mx-auto py-2 sm:py-4">
+          <div class="bg-carbon-800 border border-carbon-600 rounded-2xl p-5 sm:p-7 md:p-8 space-y-6 shadow-2xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-carbon-700 pb-5">
+              <div class="space-y-1">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-carbon-900 border border-carbon-600 font-mono text-[10px] text-cyan-400">
+                  PADYAKERO RIDER ID // AUTHENTICATION
+                </div>
+                <h1 class="font-display font-bold text-xl sm:text-2xl md:text-3xl text-white">
+                  LOGIN &amp; SIGN IN REGISTRATION
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-400">
+                  Sign in with your existing rider credentials or register a new account below.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 bg-carbon-900 p-1 rounded-xl border border-carbon-700 font-mono text-xs">
+              <button onclick="state.authTab='login'; renderPage();" class="py-2.5 rounded-lg font-bold transition ${isLogin ? 'bg-volt-500 text-carbon-950' : 'text-slate-400 hover:text-white'}">
+                LOGIN
+              </button>
+              <button onclick="state.authTab='register'; renderPage();" class="py-2.5 rounded-lg font-bold transition ${!isLogin ? 'bg-volt-500 text-carbon-950' : 'text-slate-400 hover:text-white'}">
+                SIGN IN / REGISTER
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+              <!-- LOGIN FORM -->
+              <form onsubmit="handleAuthSubmit(event, 'login')" class="bg-carbon-900/70 border ${isLogin ? 'border-volt-500/70' : 'border-carbon-700'} rounded-xl p-5 space-y-4 transition">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-volt-500">01 // RIDER LOGIN</h2>
+                  <span class="font-mono text-[10px] text-slate-400">EXISTING RIDER</span>
+                </div>
+
+                <div>
+                  <label class="block font-mono text-[11px] text-slate-400 mb-1">EMAIL ADDRESS</label>
+                  <input type="email" id="auth-email" required value="marco.reyes@padyakero.ph" placeholder="rider@padyakero.ph" class="w-full bg-carbon-950 border border-carbon-600 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-volt-500">
+                </div>
+
+                <div>
+                  <label class="block font-mono text-[11px] text-slate-400 mb-1">PASSWORD</label>
+                  <input type="password" required value="••••••••••••" class="w-full bg-carbon-950 border border-carbon-600 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-volt-500">
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-volt-500 hover:bg-volt-400 text-carbon-950 font-mono font-bold text-xs tracking-wider transition shadow-lg shadow-volt-500/15">
+                  LOGIN TO ACCOUNT →
+                </button>
+              </form>
+
+              <!-- SIGN IN / REGISTRATION FORM -->
+              <form onsubmit="handleAuthSubmit(event, 'register')" class="bg-carbon-900/70 border ${!isLogin ? 'border-cyan-400/70' : 'border-carbon-700'} rounded-xl p-5 space-y-4 transition">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">02 // SIGN IN / REGISTER</h2>
+                  <span class="font-mono text-[10px] text-slate-400">NEW RIDER</span>
+                </div>
+
+                <div>
+                  <label class="block font-mono text-[11px] text-slate-400 mb-1">FULL RIDER NAME</label>
+                  <input type="text" id="auth-name" required placeholder="e.g. Bianca Santos" class="w-full bg-carbon-950 border border-carbon-600 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+                </div>
+
+                <div>
+                  <label class="block font-mono text-[11px] text-slate-400 mb-1">EMAIL ADDRESS</label>
+                  <input type="email" id="auth-reg-email" required placeholder="new.rider@padyakero.ph" class="w-full bg-carbon-950 border border-carbon-600 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+                </div>
+
+                <div>
+                  <label class="block font-mono text-[11px] text-slate-400 mb-1">CREATE PASSWORD</label>
+                  <input type="password" required placeholder="••••••••••••" class="w-full bg-carbon-950 border border-carbon-600 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+                </div>
+
+                <div>
+                  <label class="block font-mono text-[11px] text-slate-400 mb-1">PRIMARY DISCIPLINE</label>
+                  <select id="auth-club" class="w-full bg-carbon-950 border border-carbon-600 rounded-lg px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+                    <option value="Aero Road / Crit">Aero Road / Crit Racing</option>
+                    <option value="Gravel / Endurance">Gravel / Endurance</option>
+                    <option value="Cross-Country MTB">Cross-Country MTB</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-carbon-950 font-mono font-bold text-xs tracking-wider transition shadow-lg shadow-cyan-500/15">
+                  SIGN IN &amp; CREATE ACCOUNT →
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAuthSubmit(e, mode = 'login') {
+      e.preventDefault();
+      const loginEmail = document.getElementById('auth-email')?.value;
+      const regEmail = document.getElementById('auth-reg-email')?.value;
+      const nameInput = document.getElementById('auth-name');
+      const clubInput = document.getElementById('auth-club');
+
+      if (mode === 'register') {
+        state.user = {
+          name: nameInput?.value.trim() || 'New Rider',
+          email: regEmail || 'rider@padyakero.ph',
+          phone: '+63 917 842 9011',
+          club: clubInput?.value || 'Aero Road / Crit',
+          ftp: '285W',
+          address: 'Block 14 Lot 8, Solenad South, Nuvali, Santa Rosa, Laguna 4026'
+        };
+      } else {
+        const derivedName = loginEmail && loginEmail.includes('@')
+          ? loginEmail.split('@')[0].split(/[._-]/).filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+          : 'Marco Reyes';
+        state.user = {
+          name: derivedName || 'Marco Reyes',
+          email: loginEmail || 'marco.reyes@padyakero.ph',
+          phone: '+63 917 842 9011',
+          club: 'Nuvali Peloton CC',
+          ftp: '285W',
+          address: 'Block 14 Lot 8, Solenad South, Nuvali, Santa Rosa, Laguna 4026'
+        };
+      }
+
+      persistUserSession(state.user);
+      updateHeaderUI();
+      showToast(`Signed in as ${state.user.name}!`, 'success');
+      navigate('profile');
+    }
+
+    function renderProfilePage() {
+      if (!state.user) {
+        return renderAuthPage();
+      }
+      const user = state.user;
+
+      const savedProducts = PRODUCTS.filter(p => state.wishlist.includes(p.id));
+
+      return `
+        <div class="space-y-6 sm:space-y-8">
+          <div class="bg-carbon-800 border border-carbon-600 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
+            <div class="flex items-start sm:items-center gap-4 min-w-0">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-volt-500 to-cyan-400 p-0.5 shrink-0">
+                <div class="w-full h-full bg-carbon-950 rounded-[14px] flex items-center justify-center font-display font-bold text-lg sm:text-xl text-volt-500">
+                  ${user.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}
+                </div>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h1 class="font-display font-bold text-lg sm:text-2xl text-white">${user.name}</h1>
+                  <span class="px-2 py-0.5 rounded bg-volt-500/15 border border-volt-500/40 font-mono text-[10px] text-volt-500">PRO TIER</span>
+                </div>
+                <p class="font-mono text-[11px] sm:text-xs text-slate-400 mt-0.5 break-all sm:break-normal">${user.email} // ${user.club}</p>
+                <p class="text-xs text-slate-400 mt-1">${user.address}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-3 pt-3 md:pt-0 border-t md:border-t-0 border-carbon-700 shrink-0">
+              <div class="bg-carbon-900 border border-carbon-700 rounded-xl px-4 py-2.5 text-center font-mono">
+                <div class="text-[10px] text-slate-400">RIDER FTP</div>
+                <div class="text-sm font-bold text-cyan-400">${user.ftp}</div>
+              </div>
+              <button onclick="handleSignOut()" class="px-4 py-3 rounded-xl bg-carbon-900 hover:bg-red-500/20 border border-carbon-600 hover:border-red-500/50 font-mono text-xs text-slate-300 hover:text-red-400 transition">
+                SIGN OUT
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display font-bold text-lg text-white">ORDER HISTORY</h2>
+                <span class="font-mono text-xs text-slate-400">${state.orders.length} ORDERS</span>
+              </div>
+
+              <div class="space-y-3">
+                ${state.orders.map(ord => `
+                  <div class="bg-carbon-800 border border-carbon-600/80 rounded-xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-carbon-700 pb-2.5">
+                      <div>
+                        <span class="font-mono text-xs font-bold text-volt-500">${ord.id}</span>
+                        <span class="font-mono text-[11px] text-slate-400 ml-2">${ord.date}</span>
+                      </div>
+                      <span class="px-2.5 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/40 font-mono text-[10px] font-bold text-cyan-400">
+                        ${ord.status}
+                      </span>
+                    </div>
+
+                    <div class="space-y-1.5">
+                      ${ord.items.map(it => `
+                        <div class="flex justify-between items-start gap-2 text-xs">
+                          <span class="text-slate-200">${it.name} <span class="font-mono text-slate-400">(${it.size}) ×${it.qty}</span></span>
+                          <span class="font-mono text-slate-300 shrink-0">${formatPHP(it.price)}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+
+                    <div class="pt-2 border-t border-carbon-700/70 flex items-center justify-between font-mono text-xs">
+                      <span class="text-slate-400">PAID VIA ${ord.payment.toUpperCase()}</span>
+                      <span class="font-bold text-white">TOTAL: ${formatPHP(ord.total)}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display font-bold text-lg text-white">SAVED GEAR</h2>
+                <span class="font-mono text-xs text-volt-500">${savedProducts.length} ITEMS</span>
+              </div>
+
+              ${savedProducts.length === 0 ? `
+                <div class="bg-carbon-800/50 border border-carbon-700 rounded-xl p-6 text-center text-xs text-slate-400 font-mono">
+                  NO SAVED GEAR YET.
+                </div>
+              ` : `
+                <div class="space-y-3">
+                  ${savedProducts.map(prod => `
+                    <div class="bg-carbon-800 border border-carbon-600/80 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                      <div class="flex items-center gap-3 min-w-0">
+                        <img src="${prod.image}" alt="${prod.name}" class="w-14 h-14 rounded-lg object-cover bg-carbon-950 shrink-0">
+                        <div class="min-w-0">
+                          <h4 onclick="navigate('product', { productId: '${prod.id}' })" class="cursor-pointer font-display font-bold text-sm text-white hover:text-volt-500 truncate">${prod.name}</h4>
+                          <div class="font-mono text-xs text-volt-500 font-semibold mt-0.5">${formatPHP(prod.price)}</div>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="addToCart('${prod.id}')" class="px-2.5 py-2 rounded-lg bg-volt-500 text-carbon-950 font-mono text-[11px] font-bold">
+                          + BAG
+                        </button>
+                        <button onclick="toggleWishlist('${prod.id}')" class="p-2 rounded-lg bg-carbon-900 text-slate-400 hover:text-red-400 border border-carbon-700">
+                          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 6. INITIALIZATION
+    // ==========================================
+    window.onload = function () {
+      try {
+        localStorage.removeItem(STORAGE_KEY_USER);
+      } catch (err) {
+        // Ignore storage errors
+      }
+      state.user = null;
+      state.cart = [];
+      updateHeaderUI();
+      renderPage();
+    };
+  </script>
+</body>
+</html>
